@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Installation Request - CleanTrack</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .form-container {
+            max-width: 760px;
+            width: calc(100% - 30px);
+            margin: 35px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            box-sizing: border-box;
+        }
+
+        .form-container h1 {
+            text-align: center;
+            color: #238b45;
+            margin-top: 0;
+        }
+
+        .form-intro {
+            text-align: center;
+            color: #666;
+            margin-bottom: 28px;
+        }
+
+        .form-container label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-container input:not([type="hidden"]),
+        .form-container select,
+        .form-container textarea {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            min-height: 48px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 15px;
+        }
+
+        .form-container input:focus,
+        .form-container select:focus,
+        .form-container textarea:focus {
+            outline: none;
+            border-color: #238b45;
+        }
+
+        .location {
+            display: flex;
+            gap: 10px;
+        }
+
+        .location input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .location button,
+        .submit-btn {
+            border: none;
+            border-radius: 8px;
+            background: #238b45;
+            color: white;
+            cursor: pointer;
+            padding: 12px 18px;
+            font-size: 15px;
+        }
+
+        .location button {
+            flex-shrink: 0;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            margin-top: 25px;
+            min-height: 52px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .form-container button:hover {
+            background: #176b32;
+        }
+
+        .preview {
+            display: none;
+            max-width: 200px;
+            max-height: 200px;
+            object-fit: cover;
+            margin-top: 12px;
+            border-radius: 8px;
+        }
+
+        .location-message {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+/* ADDRESS DETAILS DESIGN */
+
+.location-details {
+    margin-top: 18px;
+    padding: 15px;
+    background: #f4f8f5;
+    border: 1px solid #dce9df;
+    border-radius: 8px;
+}
+
+.location-details summary {
+    color: #238b45;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.location-details[open] summary {
+    margin-bottom: 12px;
+    border-bottom: 1px solid #dce9df;
+    padding-bottom: 12px;
+}
+
+.location-details label {
+    margin-top: 15px;
+}
+
+
+        .field-help {
+            display: block;
+            color: #777;
+            margin-top: 8px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 500px) {
+            .form-container {
+                padding: 20px 15px;
+            }
+
+            .location {
+                gap: 7px;
+            }
+
+            .location button {
+                padding: 10px;
+            }
+        }
+        header {
+    background: #11663f;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+header .logo {
+    color: white;
+}
+
+header nav a {
+    color: white;
+}
+
+header nav a:hover {
+    color: #c8f7d5;
+}
+    </style>
+</head>
+
+<body>
+
+<header class="home-header">
+    <div class="logo">🌱 CleanTrack</div>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('report') }}">Report</a>
+        <a href="{{ url_for('track') }}">Track</a>
+        <a href="{{ url_for('about') }}">About</a>
+    </nav>
+</header>
+
+<main class="form-container">
+
+    <h1>Installation Request</h1>
+
+    <p class="form-intro">
+        Request public facilities or animal feeding and
+        drinking-water facilities in your area.
+    </p>
+
+    <form id="installation-form"
+          method="POST"
+          action="{{ url_for('submit_installation') }}"
+          enctype="multipart/form-data">
+
+        <label for="installation-category">
+            Installation Category
+        </label>
+
+        <select id="installation-category"
+                name="installation_category"
+                required>
+
+            <option value="">Select Category</option>
+            <option value="Public Facility">Public Facility</option>
+            <option value="Animal Facility">Animal Facility</option>
+
+        </select>
+
+        <label for="installation-type">
+            Facility Required
+        </label>
+
+        <select id="installation-type"
+                name="installation_type"
+                required>
+
+            <option value="">Select Facility</option>
+
+            <optgroup label="Public Facilities">
+                <option value="Public Chairs / Benches">Public Chairs / Benches</option>
+                <option value="Streetlights">Streetlights</option>
+                <option value="Dustbins">Dustbins</option>
+                <option value="CCTV Cameras">CCTV Cameras</option>
+                <option value="Notice Boards">Notice Boards</option>
+                <option value="Bus Shelters">Bus Shelters</option>
+                <option value="Public Drinking Water Facility">Public Drinking Water Facility</option>
+            </optgroup>
+
+            <optgroup label="Animal Facilities">
+                <option value="Animal Feeding Point">Animal Feeding Point</option>
+                <option value="Animal Water Point">Animal Water Point</option>
+                <option value="Animal Feeding and Water Point">Both Feeding and Water Point</option>
+            </optgroup>
+
+        </select>
+
+        <label for="installation-count">
+            Number of Facilities Required
+        </label>
+
+        <input type="number"
+               id="installation-count"
+               name="installation_count"
+               min="1"
+               max="100"
+               placeholder="Enter required quantity"
+               required>
+
+        <label for="installation-photo">
+            Upload Photo of the Proposed Area
+        </label>
+
+        <input type="file"
+               id="installation-photo"
+               name="photo"
+               accept="image/*"
+               required>
+
+        <img id="installation-preview"
+             class="preview"
+             alt="Photo Preview">
+
+        
+<!-- INSTALLATION LOCATION -->
+
+<label for="installation-location">
+     Installation Location
+</label>
+
+<div class="location">
+
+    <input type="text"
+           id="installation-location"
+           name="location"
+           placeholder="Enter location"
+           required>
+
+    <button type="button" id="installation-gps">
+        📍 Detect My Location
+    </button>
+
+</div>
+
+<small class="field-help">
+    Enter your location or use GPS to detect it automatically.
+</small>
+
+<div id="installation-gps-message"
+     class="location-message"
+     role="status"
+     aria-live="polite"></div>
+
+
+<!-- ADDRESS DETAILS -->
+
+<details class="location-details">
+
+    <summary>Location Details</summary>
+
+    <label for="installation-street">Street Name</label>
+    <input type="text"
+           id="installation-street"
+           name="street_name"
+           placeholder="Enter street name">
+
+    <label for="installation-pincode">PIN Code</label>
+    <input type="text"
+           id="installation-pincode"
+           name="pincode"
+           maxlength="6"
+           pattern="[0-9]{6}"
+           placeholder="Enter PIN code">
+
+    <label for="installation-city">City</label>
+    <input type="text"
+           id="installation-city"
+           name="city"
+           placeholder="Enter city">
+
+    <label for="installation-district">District</label>
+    <input type="text"
+           id="installation-district"
+           name="district"
+           placeholder="Enter district">
+
+    <label for="installation-state">State</label>
+    <input type="text"
+           id="installation-state"
+           name="state"
+           placeholder="Enter state">
+
+    <label for="installation-country">Country</label>
+    <input type="text"
+           id="installation-country"
+           name="country"
+           placeholder="Enter country">
+
+</details>
+
+<input type="hidden"
+       id="installation-latitude"
+       name="latitude">
+
+<input type="hidden"
+       id="installation-longitude"
+       name="longitude">
+
+        <label for="installation-reason">
+            Reason for Installation
+        </label>
+
+        <textarea id="installation-reason"
+                  name="description"
+                  rows="5"
+                  placeholder="Explain why this facility is needed..."
+                  required></textarea>
+
+        <button type="submit" class="submit-btn">
+            Submit Installation Request
+        </button>
+
+    </form>
+
+</main>
+<script src="{{ url_for('static', filename='css/js/installation.js') }}"></script>
+</body>
+</html>

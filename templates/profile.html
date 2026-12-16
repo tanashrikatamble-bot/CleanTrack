@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CleanTrack - My Profile</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f8f6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: #11663f;
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #c8f7d5;
+        }
+
+        /* Profile Container */
+        .container {
+            max-width: 650px;
+            margin: 55px auto;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .profile-heading {
+            text-align: center;
+            color: #176b38;
+            margin-bottom: 30px;
+        }
+
+        /* User Information */
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-avatar {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #e8f5eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #11663f;
+            font-size: 38px;
+        }
+
+        .user-details h2 {
+            margin: 0 0 8px;
+            color: #176b38;
+            font-size: 21px;
+        }
+
+        .user-details p {
+            margin: 0 0 9px;
+            color: #777;
+        }
+
+        .member-status {
+            display: inline-block;
+            background: #e8f5eb;
+            color: #218c4a;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Profile Options */
+        .profile-options {
+            margin-top: 20px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 19px 10px;
+            text-decoration: none;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            transition: 0.3s;
+        }
+
+        .option:hover {
+            background: #f3faf5;
+            padding-left: 16px;
+        }
+
+        .option-icon {
+            font-size: 21px;
+            width: 45px;
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .arrow {
+            color: #999;
+            font-size: 20px;
+        }
+
+        .logout {
+            color: #dc3545;
+            border-bottom: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0 7px;
+            }
+
+            .container {
+                margin: 25px auto;
+            }
+
+            .profile-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">🌱 CleanTrack</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/report">Report</a>
+            <a href="/track">Track</a>
+            <a href="/about">About</a>
+        </nav>
+    </header>
+
+    <!-- Profile -->
+    <div class="container">
+
+        <div class="profile-card">
+
+            <h1 class="profile-heading">My Profile</h1>
+
+            <!-- User Details -->
+            <div class="user-info">
+
+                <div class="profile-avatar">
+                    👤
+                </div>
+
+                <div class="user-details">
+                    <h2>{{ user["name"] }}</h2>
+
+                    <p>{{ user["email"] }}</p>
+
+                    <span class="member-status">
+                        Active Member
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- Profile Options -->
+            <div class="profile-options">
+
+                <a href="/my-complaints" class="option">
+                    <span class="option-icon">📄</span>
+                    <span class="option-text">My Complaints</span>
+                    <span class="arrow">›</span>
+                </a>
+
+                <a href="/account-settings" class="option">
+                    <span class="option-icon">⚙️</span>
+                    <span class="option-text">Account Settings</span>
+                    <span class="arrow">›</span>
+                </a>
+
+                <a href="/change-password" class="option">
+                    <span class="option-icon">🔒</span>
+                    <span class="option-text">Change Password</span>
+                    <span class="arrow">›</span>
+                </a>
+
+                <a href="/logout" class="option logout">
+                    <span class="option-icon">↪</span>
+                    <span class="option-text">Logout</span>
+                    <span class="arrow">›</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        CleanTrack 🌱 | Together for a Cleaner Tomorrow
+    </footer>
+
+</body>
+</html>

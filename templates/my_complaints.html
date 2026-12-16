@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Complaints - CleanTrack</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f8f6;
+            color: #26352c;
+        }
+
+        header {
+            background: #11663f;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .container h1 {
+            color: #11663f;
+        }
+
+        .complaint-card {
+            background: white;
+            padding: 20px;
+            margin: 18px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .complaint-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .complaint-id {
+            color: #11663f;
+            font-weight: bold;
+        }
+
+        .detail {
+            margin: 10px 0;
+            color: #526057;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: #e5f3e9;
+            color: #11663f;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 12px;
+            color: #66736a;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #11663f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🌱 CleanTrack</h2>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1>My Complaints</h1>
+    <p>View all the complaints and requests you have submitted.</p>
+
+    {% if complaints %}
+
+        {% for complaint in complaints %}
+
+        <div class="complaint-card">
+
+            <div class="complaint-top">
+                <span class="complaint-id">
+                    {{ complaint["complaint_id"] }}
+                </span>
+
+                <span class="status">
+                    {{ complaint["status"] }}
+                </span>
+            </div>
+
+            <hr>
+
+            <p class="detail">
+                <strong>Issue:</strong>
+                {{ complaint["category"] }}
+            </p>
+
+            <p class="detail">
+                <strong>Complaint Type:</strong>
+                {{ complaint["complaint_type"] }}
+            </p>
+
+            <p class="detail">
+                <strong>Location:</strong>
+                {{ complaint["location"] }}
+            </p>
+
+            <p class="detail">
+                <strong>Submitted:</strong>
+                {{ complaint["created_at"] }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Complaints Yet</h3>
+            <p>You haven't submitted any complaints.</p>
+        </div>
+
+    {% endif %}
+
+    <a class="back-link" href="{{ url_for('profile') }}">
+        ← Back to Profile
+    </a>
+
+</div>
+
+</body>
+</html>

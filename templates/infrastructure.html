@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Infrastructure Complaints - CleanTrack</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* FORM CONTAINER */
+
+        .form-container {
+            max-width: 760px;
+            width: calc(100% - 30px);
+            margin: 35px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            box-sizing: border-box;
+        }
+
+        .form-container h1 {
+            text-align: center;
+            color: #238b45;
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .form-intro {
+            text-align: center;
+            color: #666;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        /* LABELS */
+
+        .form-container label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* INPUTS */
+
+        .form-container input:not([type="checkbox"]):not([type="hidden"]),
+        .form-container select,
+        .form-container textarea {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            min-height: 48px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fff;
+            font-family: inherit;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .form-container input:focus,
+        .form-container select:focus,
+        .form-container textarea:focus {
+            outline: none;
+            border-color: #238b45;
+            box-shadow: 0 0 0 2px rgba(35,139,69,0.10);
+        }
+
+        /* PHOTO UPLOAD */
+
+        .form-container input[type="file"] {
+            height: auto;
+            padding: 10px;
+        }
+
+        .preview {
+            display: none;
+            max-width: 200px;
+            max-height: 200px;
+            object-fit: cover;
+            margin-top: 12px;
+            border-radius: 8px;
+        }
+
+        /* LOCATION AND GPS */
+
+        .location {
+            display: flex;
+            align-items: stretch;
+            gap: 10px;
+        }
+
+        .form-container .location input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .form-container .location button {
+            flex-shrink: 0;
+            padding: 0 20px;
+            min-height: 48px;
+            border: none;
+            border-radius: 8px;
+            background: #238b45;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .form-container .location button:hover {
+            background: #176b32;
+        }
+
+        .form-container .location button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .location-message {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .location-message:not(:empty) {
+            display: block;
+        }
+
+        .field-help {
+            display: block;
+            margin-top: 9px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        /* DESCRIPTION */
+
+        .form-container textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        /* SUBMIT BUTTON */
+
+        .form-container .full {
+            display: block;
+            width: 100%;
+            min-height: 52px;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #238b45;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .form-container .full:hover {
+            background: #176b32;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 500px) {
+            .form-container {
+                width: calc(100% - 20px);
+                margin: 18px auto;
+                padding: 20px 15px;
+            }
+
+            .form-container h1 {
+                font-size: 24px;
+            }
+
+            .location {
+                gap: 7px;
+            }
+
+            .form-container .location button {
+                padding: 0 12px;
+            }
+        }
+        .location-details {
+    margin-top: 18px;
+    padding: 15px;
+    background: #f4f8f5;
+    border: 1px solid #dce9df;
+    border-radius: 8px;
+}
+
+.location-details summary {
+    color: #238b45;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.location-details[open] summary {
+    margin-bottom: 12px;
+    border-bottom: 1px solid #dce9df;
+    padding-bottom: 12px;
+}
+
+.location-details label {
+    margin-top: 15px;
+}
+header {
+    background: #11663f;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+header .logo {
+    color: white;
+}
+
+header nav a {
+    color: white;
+}
+
+header nav a:hover {
+    color: #c8f7d5;
+}
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="home-header">
+    <div class="logo">🌱 CleanTrack</div>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('report') }}">Report</a>
+        <a href="{{ url_for('track') }}">Track</a>
+        <a href="{{ url_for('about') }}">About</a>
+    </nav>
+</header>
+
+
+<!-- INFRASTRUCTURE FORM -->
+
+<main class="form-container">
+
+    <h1>Infrastructure Complaint</h1>
+
+    <p class="form-intro">
+        Report damaged public infrastructure in your area
+        to help make your surroundings safer.
+    </p>
+
+    <form id="infrastructure-form"
+          method="POST"
+          action="{{ url_for('submit_infrastructure_complaint') }}"
+          enctype="multipart/form-data">
+
+        <!-- PROBLEM TYPE -->
+
+        <label for="infrastructure-type">
+            Infrastructure Problem
+        </label>
+
+        <select id="infrastructure-type"
+                name="infrastructure_type"
+                required>
+
+            <option value="">Select Problem</option>
+            <option value="Damaged Road">Damaged Road</option>
+            <option value="Potholes">Potholes</option>
+            <option value="Broken Streetlight">Broken Streetlight</option>
+            <option value="Damaged Footpath">Damaged Footpath</option>
+            <option value="Open Drainage">Open Drainage</option>
+            <option value="Water Leakage">Water Leakage</option>
+            <option value="Damaged Public Property">Damaged Public Property</option>
+            <option value="Other">Other</option>
+
+        </select>
+
+
+        <!-- CONDITION -->
+
+        <label for="infrastructure-condition">
+            Problem Condition
+        </label>
+
+        <select id="infrastructure-condition"
+                name="infrastructure_condition"
+                required>
+
+            <option value="">Select Condition</option>
+            <option value="Minor">Minor</option>
+            <option value="Moderate">Moderate</option>
+            <option value="Severe">Severe</option>
+            <option value="Urgent">Urgent</option>
+
+        </select>
+
+
+        <!-- PHOTO -->
+
+        <label for="infrastructure-photo">
+            Photo Evidence
+        </label>
+
+        <input type="file"
+               id="infrastructure-photo"
+               name="photo"
+               accept="image/*"
+               required>
+
+        <img id="infrastructure-preview"
+             class="preview"
+             alt="Photo Preview">
+
+
+        <!-- LOCATION -->
+
+        
+<!-- COMPLAINT LOCATION -->
+
+<label for="infrastructure-location">
+    Complaint Location
+</label>
+
+<div class="location">
+
+    <input type="text"
+           id="infrastructure-location"
+           name="location"
+           placeholder="Enter location"
+           required>
+
+    <button type="button" id="infrastructure-gps">
+        📍 Detect My Location
+    </button>
+
+</div>
+
+<small class="field-help">
+    Enter your location or use GPS to detect it automatically.
+</small>
+
+<div id="infrastructure-gps-message"
+     class="location-message"
+     role="status"
+     aria-live="polite"></div>
+
+
+<!-- ADDRESS DETAILS -->
+
+<details class="location-details">
+
+    <summary>Location Details</summary>
+
+    <label for="infrastructure-street">Street Name</label>
+    <input type="text" id="infrastructure-street"
+           name="street_name" placeholder="Enter street name">
+
+    <label for="infrastructure-pincode">PIN Code</label>
+    <input type="text" id="infrastructure-pincode"
+           name="pincode" maxlength="6"
+           pattern="[0-9]{6}" placeholder="Enter PIN code">
+
+    <label for="infrastructure-city">City</label>
+    <input type="text" id="infrastructure-city"
+           name="city" placeholder="Enter city">
+
+    <label for="infrastructure-district">District</label>
+    <input type="text" id="infrastructure-district"
+           name="district" placeholder="Enter district">
+
+    <label for="infrastructure-state">State</label>
+    <input type="text" id="infrastructure-state"
+           name="state" placeholder="Enter state">
+
+    <label for="infrastructure-country">Country</label>
+    <input type="text" id="infrastructure-country"
+           name="country" placeholder="Enter country">
+
+</details>
+
+<input type="hidden" id="infrastructure-latitude"
+       name="latitude">
+
+<input type="hidden" id="infrastructure-longitude"
+       name="longitude">
+
+
+        <!-- DESCRIPTION -->
+
+        <label for="infrastructure-description">
+            Problem Description
+        </label>
+
+        <textarea id="infrastructure-description"
+                  name="description"
+                  rows="6"
+                  placeholder="Describe the infrastructure problem..."
+                  required></textarea>
+
+
+        <!-- SUBMIT -->
+
+        <button type="submit" class="button full">
+            Submit Complaint
+        </button>
+
+    </form>
+
+</main>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="{{ url_for('static', filename='css/js/infrastructure.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report Issue - CleanTrack</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <style>
+        /* Report form layout */
+
+        .form-container {
+            max-width: 760px;
+            width: calc(100% - 30px);
+            margin: 35px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            box-sizing: border-box;
+        }
+
+        .form-container h1 {
+            text-align: center;
+            color: #238b45;
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .form-intro {
+            text-align: center;
+            color: #666666;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .form-container label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333333;
+        }
+
+        .form-container input:not([type="checkbox"]):not([type="hidden"]),
+        .form-container select,
+        .form-container textarea {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            min-height: 48px;
+            box-sizing: border-box;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            background: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            color: #333333;
+        }
+
+        .form-container input:focus,
+        .form-container select:focus,
+        .form-container textarea:focus {
+            outline: none;
+            border-color: #238b45;
+            box-shadow: 0 0 0 2px rgba(35, 139, 69, 0.10);
+        }
+
+        /* Photo upload */
+
+        .form-container input[type="file"] {
+            height: auto;
+            padding: 10px;
+        }
+
+        .preview {
+            display: none;
+            max-width: 200px;
+            max-height: 200px;
+            object-fit: cover;
+            margin-top: 12px;
+            border-radius: 8px;
+        }
+
+        /* Location and GPS */
+
+        .location {
+            display: flex;
+            align-items: stretch;
+            gap: 10px;
+        }
+
+        .form-container .location input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .form-container .location button {
+            flex-shrink: 0;
+            padding: 0 20px;
+            min-height: 48px;
+            border: none;
+            border-radius: 8px;
+            background: #238b45;
+            color: #ffffff;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .form-container .location button:hover {
+            background: #176b32;
+        }
+
+        .form-container .location button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .field-help {
+            display: block;
+            margin-top: 9px;
+            color: #777777;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .location-message {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .location-message:not(:empty) {
+            display: block;
+        }
+
+        .location-message.available {
+            background: #e8f7ed;
+            color: #18733a;
+        }
+
+        .location-message.warning {
+            background: #fff5d9;
+            color: #8a6500;
+        }
+
+        .location-message.unavailable {
+            background: #fdeaea;
+            color: #b42318;
+        }
+
+        .location-message.checking {
+            background: #eef4ff;
+            color: #2456a6;
+        }
+
+        /* Collapsible location details */
+
+        .location-details {
+            margin-top: 12px;
+            border-radius: 8px;
+        }
+
+        .location-details summary {
+            padding: 10px 0;
+            color: #238b45;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .location-details[open] {
+            padding-bottom: 12px;
+        }
+
+        /* Description */
+
+        .form-container textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        /* Installation request */
+
+        .installation-box {
+            margin-top: 25px;
+            padding: 18px;
+            border: 1px solid #e0ebe2;
+            border-radius: 10px;
+            background: #f4f8f5;
+        }
+
+        .installation-box summary {
+            color: #238b45;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .installation-box p {
+            color: #666666;
+            line-height: 1.5;
+        }
+
+        .form-container .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin: 15px 0;
+            font-weight: normal;
+        }
+
+        .form-container .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+            accent-color: #238b45;
+        }
+
+        /* Submit button */
+
+        .form-container .full {
+            display: block;
+            width: 100%;
+            min-height: 52px;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #238b45;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .form-container .full:hover {
+            background: #176b32;
+        }
+
+        .alert {
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #e8f7ed;
+            color: #18733a;
+        }
+
+        /* Mobile layout */
+
+        @media (max-width: 500px) {
+            .form-container {
+                width: calc(100% - 20px);
+                margin: 18px auto;
+                padding: 20px 15px;
+            }
+
+            .form-container h1 {
+                font-size: 24px;
+            }
+
+            .location {
+                gap: 7px;
+            }
+
+            .form-container .location button {
+                padding: 0 12px;
+            }
+
+            .installation-box {
+                padding: 15px;
+            }
+            /* Report Issue Navigation Bar */
+            .home-header {
+                 background: #11663f;
+            }
+
+            .home-header .logo {
+                 color: white;
+            }
+
+            .home-header nav a {
+            color: white;
+            }
+
+            .home-header nav a:hover {
+            color: #c8f7d5;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="home-header">
+        <div class="logo">🌱 CleanTrack</div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('report') }}">Report</a>
+            <a href="{{ url_for('track') }}">Track</a>
+            <a href="{{ url_for('about') }}">About</a>
+        </nav>
+    </header>
+
+
+    <!-- REPORT FORM -->
+    <main class="form-container">
+
+        <h1>Report Cleanliness Issue</h1>
+
+        <p class="form-intro">
+            Report a problem in your area to help make your
+            surroundings cleaner.
+        </p>
+
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+
+        <form
+            method="POST"
+            action="{{ url_for('submit_complaint') }}"
+            enctype="multipart/form-data"
+        >
+
+            <!-- NAME -->
+            <label for="name">Name</label>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required
+            >
+
+
+            <!-- EMAIL -->
+            <label for="email">Email</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email address"
+                autocomplete="email"
+                required
+            >
+
+
+            <!-- ISSUE TYPE -->
+            <label for="issue_type">Issue Type</label>
+
+            <select
+                id="issue_type"
+                name="issue_type"
+                required
+            >
+                <option value="">Select issue</option>
+                <option value="Garbage on road">Garbage on road</option>
+                <option value="Overflowing dustbin">Overflowing dustbin</option>
+                <option value="Dirty public place">Dirty public place</option>
+                <option value="Open dumping">Open dumping</option>
+               
+                <option value="Other">Other</option>
+            </select>
+
+
+            <!-- PHOTO EVIDENCE -->
+            <label for="photo">Photo Evidence</label>
+
+            <input
+                type="file"
+                id="photo"
+                name="photo"
+                accept="image/*"
+            >
+
+            <img
+                id="preview"
+                class="preview"
+                alt="Selected photo preview"
+            >
+           <!-- LOCATION -->
+<div class="form-group">
+
+    <label for="location">Location</label>
+
+    <div class="location">
+        <input
+            type="text"
+            id="location"
+            name="location"
+            placeholder="Enter street, city, and state"
+            autocomplete="off"
+            required
+        >
+
+        <button type="button" id="gps">
+            📍 GPS
+        </button>
+    </div>
+
+    <!-- LOCATION HELP -->
+    <small class="field-help">
+        Enter your street, city, and state.
+        Details will be detected automatically, or use GPS.
+    </small>
+
+    <!-- ONE STATUS MESSAGE ONLY -->
+    <div
+        id="gpsMessage"
+        class="location-message"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+    <!-- LOCATION DETAILS: ONE COPY ONLY -->
+    <details class="location-details" >
+        <summary>Location Details</summary>
+
+        <div class="form-group">
+            <label for="pincode">PIN Code</label>
+            <input
+                type="text"
+                id="pincode"
+                name="pincode"
+                placeholder="Automatically detected when available"
+                inputmode="numeric"
+                maxlength="6"
+                readonly
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="city">City</label>
+            <input
+                type="text"
+                id="city"
+                name="city"
+                placeholder="Automatically detected"
+                readonly
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="district">District</label>
+            <input
+                type="text"
+                id="district"
+                name="district"
+                placeholder="Automatically detected"
+                readonly
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="state">State</label>
+            <input
+                type="text"
+                id="state"
+                name="state"
+                placeholder="Automatically detected"
+                readonly
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="country">Country</label>
+            <input
+                type="text"
+                id="country"
+                name="country"
+                placeholder="Automatically detected"
+                readonly
+            >
+        </div>
+    </details>
+
+</div>
+
+<!-- GPS COORDINATES -->
+<input type="hidden" id="latitude" name="latitude">
+<input type="hidden" id="longitude" name="longitude">
+
+
+            <!-- HIDDEN LOCATION DATA -->
+            <input
+                type="hidden"
+                id="country"
+                name="country"
+            >
+
+            <input
+                type="hidden"
+                id="latitude"
+                name="latitude"
+            >
+
+            <input
+                type="hidden"
+                id="longitude"
+                name="longitude"
+            >
+
+
+            <!-- DESCRIPTION -->
+            <label for="description">Description</label>
+
+            <textarea
+                id="description"
+                name="description"
+                rows="6"
+                placeholder="Describe the problem..."
+                required
+            ></textarea>
+
+
+            <!-- INSTALLATION REQUEST -->
+            <details class="installation-box">
+
+                <summary>🛠️ Installation Request</summary>
+
+                <p>
+                    Select the public facilities you would like
+                    to request for this location.
+                </p>
+
+
+                <label class="checkbox-item">
+                    <input
+                        type="checkbox"
+                        name="installation"
+                        value="Dustbin"
+                    >
+                    🗑️ Dustbin
+                </label>
+
+
+                <label class="checkbox-item">
+                    <input
+                        type="checkbox"
+                        name="installation"
+                        value="Camera"
+                    >
+                    📷 Camera
+                </label>
+
+
+                <label class="checkbox-item">
+                    <input
+                        type="checkbox"
+                        name="installation"
+                        value="Notice Board"
+                    >
+                    📋 Notice Board
+                </label>
+
+
+                <label class="checkbox-item">
+                    <input
+                        type="checkbox"
+                        name="installation"
+                        value="Other"
+                        id="other-installation"
+                    >
+                    🛠️ Other
+                </label>
+
+
+                <!-- OTHER INSTALLATION DETAILS -->
+                <div
+                    id="other-installation-details"
+                    hidden
+                >
+                    <label for="installation_description">
+                        Describe the required installation
+                    </label>
+
+                    <input
+                        type="text"
+                        id="installation_description"
+                        name="installation_description"
+                        placeholder="Enter installation details"
+                    >
+                </div>
+
+            </details>
+
+
+            <!-- SUBMIT -->
+            <button
+                type="submit"
+                class="button full"
+            >
+                Submit Complaint
+            </button>
+
+        </form>
+
+    </main>
+
+
+    <!-- REPORT JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/report.js') }}"></script>
+
+    <!-- SHOW/HIDE OTHER INSTALLATION INPUT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const otherCheckbox =
+                document.getElementById("other-installation");
+
+            const otherDetails =
+                document.getElementById("other-installation-details");
+
+            const otherInput =
+                document.getElementById("installation_description");
+
+            if (otherCheckbox && otherDetails && otherInput) {
+
+                function toggleOtherDetails() {
+
+                    otherDetails.hidden = !otherCheckbox.checked;
+
+                    otherInput.required = otherCheckbox.checked;
+
+                    if (!otherCheckbox.checked) {
+                        otherInput.value = "";
+                    }
+                }
+
+                otherCheckbox.addEventListener(
+                    "change",
+                    toggleOtherDetails
+                );
+
+                toggleOtherDetails();
+            }
+
+        });
+    </script>
+<script src="{{ url_for('static', filename='css/js/report.js') }}"></script>
+</body>
+</html>

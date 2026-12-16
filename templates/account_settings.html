@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanTrack - Account Settings</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            color: #26352c;
+        }
+
+        header {
+            background: #11663f;
+            color: white;
+            padding: 17px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            margin-bottom: 8px;
+            color: #145c39;
+        }
+
+        .settings-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .settings-card h2 {
+            color: #17643f;
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #778078;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #e1f0e6;
+            color: #17643f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .profile-info p {
+            margin: 5px 0;
+            color: #788078;
+            font-size: 13px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8e0da;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .save-btn {
+            background: #17643f;
+            color: white;
+            border: none;
+            padding: 12px 23px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .setting-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-top: 1px solid #edf0ed;
+            gap: 15px;
+        }
+
+        .setting-option h3 {
+            margin: 0 0 6px;
+            font-size: 15px;
+        }
+
+        .setting-option p {
+            margin: 0;
+            color: #788078;
+            font-size: 13px;
+        }
+
+        .setting-option input {
+            width: 18px;
+            height: 18px;
+            accent-color: #17643f;
+            cursor: pointer;
+        }
+
+        .action-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-top: 1px solid #edf0ed;
+            color: #26352c;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .action-link span:last-child {
+            color: #17643f;
+        }
+
+        .logout-link {
+            color: #17643f;
+        }
+
+        .delete-note {
+            color: #a04444;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .flash-message {
+            background: #e5f4e9;
+            color: #17643f;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #788078;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 16px 5%;
+            }
+
+            nav a {
+                margin-left: 10px;
+            }
+
+            .settings-card {
+                padding: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🌱 CleanTrack</h2>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="page-heading">
+        <h1>Account Settings</h1>
+        <p>Manage your personal information and account preferences.</p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Personal Information -->
+    <section class="settings-card">
+
+        <h2>Personal Information</h2>
+        <p class="description">Manage your basic account details.</p>
+
+        <div class="profile-info">
+            <div class="avatar">
+                {{ user["name"][0]|upper }}
+            </div>
+            <div>
+                <strong>{{ user["name"] }}</strong>
+                <p>CleanTrack User</p>
+            </div>
+        </div>
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="name"
+                       value="{{ user['name'] }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       value="{{ user['email'] }}" required>
+            </div>
+
+            <button type="submit" class="save-btn">
+                Save Changes
+            </button>
+
+        </form>
+    </section>
+
+    <!-- Notification Preferences -->
+    <section class="settings-card">
+
+        <h2>Notification Preferences</h2>
+        <p class="description">Manage your notification preferences.</p>
+
+        <div class="setting-option">
+            <div>
+                <h3>Complaint Status Updates</h3>
+                <p>Updates when your complaint status changes.</p>
+            </div>
+            <input type="checkbox" checked>
+        </div>
+
+        <div class="setting-option">
+            <div>
+                <h3>Email Notifications</h3>
+                <p>Receive notifications through your email.</p>
+            </div>
+            <input type="checkbox" checked>
+        </div>
+
+    </section>
+
+    <!-- Privacy and Security -->
+    <section class="settings-card">
+
+        <h2>Privacy & Security</h2>
+        <p class="description">Manage your account security.</p>
+
+        <a href="{{ url_for('change_password') }}"
+           class="action-link">
+            <span>🔒 Change Password</span>
+            <span>›</span>
+        </a>
+
+        <div class="action-link">
+            <span>🛡️ Account Security</span>
+            <span>Protected</span>
+        </div>
+
+    </section>
+
+    <!-- Account Management -->
+    <section class="settings-card">
+
+        <h2>Account Management</h2>
+        <p class="description">Manage your CleanTrack account.</p>
+
+        <a href="{{ url_for('logout') }}"
+           class="action-link logout-link">
+            <span>↪ Logout</span>
+            <span>›</span>
+        </a>
+
+        <div class="action-link">
+            <div>
+                <strong style="color:#b44343;">Delete Account</strong>
+                <p class="delete-note">
+                    Account deletion is not enabled yet.
+                </p>
+            </div>
+            <span style="color:#b44343;">Unavailable</span>
+        </div>
+
+    </section>
+
+</div>
+
+<footer>
+    © 2026 CleanTrack. All rights reserved.
+</footer>
+
+</body>
+</html>

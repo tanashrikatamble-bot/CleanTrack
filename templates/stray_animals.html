@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stray Animals - CleanTrack</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* ANIMAL COMPLAINT PAGE */
+
+        .animal-container {
+            max-width: 760px;
+            width: calc(100% - 30px);
+            margin: 35px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            box-sizing: border-box;
+        }
+
+        .animal-container h1 {
+            text-align: center;
+            color: #238b45;
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .animal-intro {
+            text-align: center;
+            color: #666;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .animal-container h3 {
+            color: #238b45;
+            margin-top: 28px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e5eee7;
+        }
+
+        .animal-container label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .animal-container input,
+        .animal-container select,
+        .animal-container textarea {
+            display: block;
+            width: 100%;
+            min-height: 48px;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            font-family: inherit;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .animal-container textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .animal-container input:focus,
+        .animal-container select:focus,
+        .animal-container textarea:focus {
+            outline: none;
+            border-color: #238b45;
+            box-shadow: 0 0 0 2px rgba(35,139,69,0.10);
+        }
+
+        /* GPS LOCATION */
+
+        .animal-location {
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .animal-location input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .animal-location button {
+            flex-shrink: 0;
+            padding: 0 18px;
+            border: none;
+            border-radius: 8px;
+            background: #238b45;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .animal-location button:hover {
+            background: #176b32;
+        }
+
+        .animal-location button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .animal-help {
+            display: block;
+            margin-top: 8px;
+            color: #777;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .animal-location-message {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .animal-location-message:not(:empty) {
+            display: block;
+        }
+
+        .animal-location-message.checking {
+            background: #eef4ff;
+            color: #2456a6;
+        }
+
+        .animal-location-message.available {
+            background: #e8f7ed;
+            color: #18733a;
+        }
+
+        .animal-location-message.warning {
+            background: #fff5d9;
+            color: #8a6500;
+        }
+
+        .animal-location-message.unavailable {
+            background: #fdeaea;
+            color: #b42318;
+        }
+
+        /* PHOTO PREVIEW */
+
+        .animal-preview {
+            display: none;
+            max-width: 220px;
+            max-height: 220px;
+            margin-top: 12px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid #ddd;
+        }
+
+        /* LOCATION DETAILS */
+
+        .animal-location-details {
+            margin-top: 15px;
+        }
+
+        .animal-location-details summary {
+            color: #238b45;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 10px 0;
+        }
+
+        /* IMPORTANT NOTICE */
+
+        .animal-notice {
+            margin-top: 25px;
+            padding: 17px;
+            background: #f4f8f5;
+            border: 1px solid #dceadd;
+            border-radius: 9px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .animal-notice strong {
+            color: #238b45;
+        }
+
+        .animal-notice p {
+            margin-bottom: 0;
+        }
+
+        /* SUBMIT BUTTON */
+
+        .animal-submit {
+            display: block;
+            width: 100%;
+            min-height: 52px;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #238b45;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .animal-submit:hover {
+            background: #176b32;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .animal-container {
+                width: calc(100% - 20px);
+                margin: 20px auto;
+                padding: 20px 15px;
+            }
+
+            .animal-container h1 {
+                font-size: 24px;
+            }
+
+            .animal-location {
+                gap: 7px;
+            }
+
+            .animal-location button {
+                padding: 0 12px;
+            }
+        }
+       
+
+/* LOCATION DETAILS BOX */
+
+.location-details {
+    margin-top: 5px;
+    margin-bottom: 18px;
+    padding: 12px 15px;
+    background: #f4f8f5;
+    border: 1px solid #dce9df;
+    border-radius: 8px;
+}
+
+.location-details summary {
+    color: #238b45;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 5px;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.location-details summary::before {
+    content: "▶";
+    font-size: 12px;
+    transition: transform 0.2s;
+}
+
+.location-details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+.location-details[open] summary {
+    border-bottom: 1px solid #dce9df;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+}
+header {
+    background: #11663f;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+header .logo {
+    color: white;
+}
+
+header nav a {
+    color: white;
+}
+
+header nav a:hover {
+    color: #c8f7d5;
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="home-header">
+        <div class="logo">🌱 CleanTrack</div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('report') }}">Report</a>
+            <a href="{{ url_for('track') }}">Track</a>
+            <a href="{{ url_for('about') }}">About</a>
+        </nav>
+    </header>
+
+
+    <!-- ANIMAL COMPLAINT FORM -->
+
+    <main class="animal-container">
+
+        <h1>🐾 Stray Animal Complaint</h1>
+
+        <p class="animal-intro">
+            Report stray, injured, sick or abandoned animals
+            in your area. Help us protect animals in need.
+        </p>
+
+
+        <form
+        id="animal-complaint-form"
+        method="POST"
+        action="{{ url_for('submit_animal_complaint') }}"
+        enctype="multipart/form-data"
+        >
+
+            <!-- ANIMAL INFORMATION -->
+
+            <h3>🐾 Animal Information</h3>
+
+            <label for="animal_type">Animal Type</label>
+
+            <select id="animal_type"
+                    name="animal_type"
+                    required>
+
+                <option value="">Select animal</option>
+                <option value="Dog">Dog</option>
+                <option value="Cat">Cat</option>
+                <option value="Cow">Cow</option>
+                <option value="Buffalo">Buffalo</option>
+                <option value="Goat">Goat</option>
+                <option value="Other">Other</option>
+
+            </select>
+
+
+            <label for="animal_condition">Animal Condition</label>
+
+            <select id="animal_condition"
+                    name="animal_condition"
+                    required>
+
+                <option value="">Select condition</option>
+                <option value="Injured">Injured</option>
+                <option value="Sick">Sick</option>
+                <option value="Abandoned">Abandoned</option>
+                <option value="Aggressive">Aggressive</option>
+                <option value="Stray">Stray</option>
+                <option value="Trapped">Trapped</option>
+
+            </select>
+
+
+            <label for="animal_count">Number of Animals</label>
+
+            <input type="number"
+                   id="animal_count"
+                   name="animal_count"
+                   min="1"
+                   placeholder="Enter total number of animals"
+                   required>
+
+
+            <!-- PHOTO -->
+
+            <label for="animal-photo">Animal Photo</label>
+
+            <input type="file"
+                   id="animal-photo"
+                   name="photo"
+                   accept="image/*"
+                   required>
+
+            <img id="animal-preview"
+                 class="animal-preview"
+                 alt="Selected animal photo preview">
+
+
+            
+
+
+            <!-- LOCATION -->
+
+           
+
+            <label for="animal-location">Animal's Current Location</label>
+
+            <div class="animal-location">
+
+                <input type="text"
+                       id="animal-location"
+                       name="location"
+                       placeholder="Enter street, area and city"
+                       autocomplete="off"
+                       required>
+
+                <button type="button"
+                        id="animal-gps">
+                    📍 GPS
+                </button>
+
+            </div>
+
+            <small class="animal-help">
+                Enter the location where the animal is currently present,
+                or use GPS to detect your location.
+            </small>
+
+
+            <!-- LOCATION STATUS -->
+
+            <div id="animal-gps-message"
+                 class="animal-location-message"
+                 role="status"
+                 aria-live="polite">
+            </div>
+
+            <!-- LOCATION DETAILS -->
+            <details class="location-details">
+
+                <summary>Location Details</summary>
+
+                <label for="animal-pincode">PIN Code</label>
+
+                <input type="text"
+                       id="animal-pincode"
+                       name="pincode"
+                       maxlength="6"
+                       inputmode="numeric"
+                       pattern="[0-9]{6}"
+                       placeholder="Enter 6-digit PIN code">
+
+
+                <label for="animal-city">City</label>
+
+                <input type="text"
+                       id="animal-city"
+                       name="city"
+                       placeholder="City">
+
+
+                <label for="animal-district">District</label>
+
+                <input type="text"
+                       id="animal-district"
+                       name="district"
+                       placeholder="District">
+
+
+                <label for="animal-state">State</label>
+
+                <input type="text"
+                       id="animal-state"
+                       name="state"
+                       placeholder="State">
+
+
+                <label for="animal-country">Country</label>
+
+                <input type="text"
+                       id="animal-country"
+                       name="country"
+                       placeholder="Country">
+
+            </details>
+
+
+            <!-- GPS COORDINATES -->
+
+            <input type="hidden"
+                   id="animal-latitude"
+                   name="latitude">
+
+            <input type="hidden"
+                   id="animal-longitude"
+                   name="longitude">
+                <!-- DESCRIPTION -->
+
+            <label for="description">Description</label>
+
+            <textarea id="description"
+                      name="description"
+                      placeholder="Describe the animal, its condition and situation..."
+                      required></textarea>
+
+            <!-- IMPORTANT NOTICE -->
+
+            <div class="animal-notice">
+
+                <strong>⚠️ Important Notice</strong>
+
+                <p>
+                    Please ensure that the animal is present at the
+                    reported location when submitting the complaint.
+                    The authority will verify the reported location
+                    and attempt to locate the animal. If the authority
+                    is unable to locate the reported animal at the
+                    given location, the complaint may be closed or
+                    withdrawn after verification.
+                </p>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+
+            <button type="submit" class="animal-submit">
+                Submit Animal Complaint
+            </button>
+
+        </form>
+
+    </main>
+
+
+    <!-- STRAY ANIMALS JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='css/js/stray_animals.js') }}"></script>
+
+</body>
+</html>

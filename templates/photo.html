@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CleanTrack - Photo Evidence</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f8f3;
+            color: #333;
+        }
+
+        /* HEADER */
+        header {
+            background: #11663f;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        header .logo {
+            color: white;
+        }
+
+        header nav a {
+            color: white;
+        }
+
+        header nav a:hover {
+            color: #c8f7d5;
+        }
+        
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #218c4a;
+            white-space: nowrap;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+        }
+
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #176b38;
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        /* COMPLAINT CARD */
+
+        .photo-card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+        }
+
+        .photo-card h2 {
+            font-size: 26px;
+            color: #252d39;
+            margin: 0 0 22px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #edf0ee;
+            overflow-wrap: anywhere;
+        }
+
+        /* COMPLAINT DETAILS */
+
+        .complaint-info {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 25px;
+        }
+
+        .info-row {
+            padding: 13px 16px;
+            background: #f2f7f4;
+            border-radius: 9px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .info-row strong {
+            color: #27332c;
+        }
+
+        /* PHOTO */
+
+        .evidence-photo {
+            display: block;
+            width: 100%;
+            max-height: 430px;
+            object-fit: contain;
+            object-position: center;
+            border-radius: 11px;
+            background: #f0f2f0;
+            margin: 20px auto 35px;
+        }
+
+        .photo-error {
+            display: none;
+            color: #b42318;
+            text-align: center;
+        }
+
+        /* PROGRESS TIMELINE */
+
+        .timeline {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            margin: 25px 0 5px;
+            padding-top: 5px;
+        }
+
+        /* CONNECTING LINE */
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 24px;
+            left: 12.5%;
+            width: 75%;
+            height: 3px;
+            background: #d9ddda;
+            z-index: 0;
+        }
+
+        .timeline-step {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: #858b91;
+            font-size: 15px;
+        }
+
+        .marker {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 45px;
+            height: 45px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: #e0e2e5;
+            color: #333;
+            font-size: 18px;
+            border: 3px solid white;
+        }
+
+        /* COMPLETED STEPS */
+
+        .timeline-step.completed {
+            color: #176b38;
+            font-weight: bold;
+        }
+
+        .timeline-step.completed .marker {
+            background: #218c4a;
+            color: white;
+        }
+
+        /* CURRENT STEP */
+
+        .timeline-step.current {
+            color: #176b38;
+            font-weight: bold;
+        }
+
+        .timeline-step.current .marker {
+            background: #218c4a;
+            color: white;
+            box-shadow: 0 0 0 4px #dff2e5;
+        }
+
+        /* EMPTY MESSAGE */
+
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 40px 20px;
+            border-radius: 12px;
+            color: #666;
+        }
+
+        .empty a {
+            color: #218c4a;
+            text-decoration: none;
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 40px;
+            padding: 25px 7%;
+            background: white;
+            text-align: center;
+            color: #666;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .container {
+                margin: 20px auto;
+                padding: 0 12px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .photo-card {
+                padding: 20px 15px;
+            }
+
+            .photo-card h2 {
+                font-size: 20px;
+            }
+
+            .timeline-step {
+                font-size: 11px;
+            }
+
+            .marker {
+                width: 34px;
+                height: 34px;
+                font-size: 14px;
+                margin-bottom: 10px;
+            }
+
+            .timeline::before {
+                top: 19px;
+            }
+
+            .evidence-photo {
+                max-height: 300px;
+            }
+            
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="home-header"> 
+    <div class="logo">🌱 CleanTrack</div>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('report') }}">Report</a>
+        <a href="{{ url_for('track') }}">Track</a>
+        <a href="{{ url_for('about') }}">About</a>
+        
+    </nav>
+</header>
+
+<main class="container">
+
+    <h1>📁 Photo Evidence</h1>
+
+    {% if complaints %}
+
+        {% for complaint in complaints %}
+
+            {% if complaint["photo"] %}
+
+                {% set status_text = (complaint["status"] or "Submitted") | lower | replace("_", " ") | replace("-", " ") %}
+
+                {% if status_text in ["resolved", "completed", "closed"] %}
+                    {% set current_stage = 3 %}
+                {% elif status_text in ["in progress", "processing"] %}
+                    {% set current_stage = 2 %}
+                {% elif status_text in ["assigned", "accepted"] %}
+                    {% set current_stage = 1 %}
+                {% else %}
+                    {% set current_stage = 0 %}
+                {% endif %}
+
+                <article class="photo-card">
+
+                    <!-- COMPLAINT ID -->
+
+                    <h2>
+                        Complaint ID: {{ complaint["complaint_id"] }}
+                    </h2>
+
+                    <!-- COMPLAINT DETAILS -->
+
+                    <div class="complaint-info">
+
+                        <div class="info-row">
+                            <strong>Issue:</strong>
+                            {{ complaint["category"] or "Not provided" }}
+                        </div>
+
+                        <div class="info-row">
+                            <strong>Complaint Type:</strong>
+                            {{ complaint["complaint_type"] or "Normal" }}
+                        </div>
+
+                        <div class="info-row">
+                            <strong>Location:</strong>
+                            {{ complaint["location"] or "Not provided" }}
+                        </div>
+
+                        <div class="info-row">
+                            <strong>Uploaded:</strong>
+                            {{ complaint["created_at"] or "Date unavailable" }}
+                        </div>
+
+                    </div>
+
+                    <!-- PHOTO EVIDENCE -->
+
+                    <img
+                        class="evidence-photo"
+                        src="{{ url_for('static', filename='uploads/' ~ complaint['photo']) }}"
+                        alt="Photo evidence for complaint {{ complaint['complaint_id'] }}"
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+
+                    <p class="photo-error">
+                        This photo could not be loaded. Please check the static/uploads folder.
+                    </p>
+
+                    <!-- PROGRESS TIMELINE -->
+
+                    <div class="timeline">
+
+                        <div class="timeline-step
+                            {% if current_stage == 0 %}current{% elif current_stage > 0 %}completed{% endif %}">
+
+                            <span class="marker">1</span>
+                            Submitted
+                        </div>
+
+                        <div class="timeline-step
+                            {% if current_stage == 1 %}current{% elif current_stage > 1 %}completed{% endif %}">
+
+                            <span class="marker">2</span>
+                            Assigned
+                        </div>
+
+                        <div class="timeline-step
+                            {% if current_stage == 2 %}current{% elif current_stage > 2 %}completed{% endif %}">
+
+                            <span class="marker">3</span>
+                            In Progress
+                        </div>
+
+                        <div class="timeline-step
+                            {% if current_stage == 3 %}current completed{% endif %}">
+
+                            <span class="marker">4</span>
+                            Resolved
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% endif %}
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>No Photo Evidence Yet</h2>
+            <p>Your uploaded complaint photos will appear here.</p>
+            <a href="{{ url_for('report') }}">Report an Issue</a>
+        </div>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    <p>© 2026 CleanTrack | College Project Prototype</p>
+</footer>
+
+</body>
+</html>

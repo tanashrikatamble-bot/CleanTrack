@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Dashboard - CleanTrack</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f8f7;
+            font-family: Arial, sans-serif;
+            color: #17211c;
+        }
+
+        .dashboard-header {
+            background: #11683d;
+            color: white;
+            padding: 17px 3%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .dashboard-nav {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .dashboard-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .dashboard-nav a:hover {
+            color: #b9f6c9;
+        }
+
+        .dashboard-container {
+            max-width: 1500px;
+            margin: auto;
+            padding: 30px 2.5%;
+        }
+
+        .dashboard-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-title h1 {
+            font-size: 34px;
+            margin: 0 0 8px;
+        }
+
+        .dashboard-title p {
+            color: #59645e;
+            font-size: 17px;
+            margin: 0;
+        }
+
+        .area-label {
+            background: #dff3e7;
+            color: #176b3e;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #d8e2dc;
+            border-radius: 16px;
+            padding: 22px;
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            min-height: 125px;
+        }
+
+        .stat-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 36px;
+            flex-shrink: 0;
+        }
+
+        .total-icon {
+            background: #d9f5e1;
+        }
+
+        .pending-icon {
+            background: #fff0d8;
+        }
+
+        .progress-icon {
+            background: #dceeff;
+        }
+
+        .resolved-icon {
+            background: #dff8e3;
+        }
+
+        .stat-card h3 {
+            font-size: 17px;
+            font-weight: normal;
+            margin: 0 0 8px;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .dashboard-middle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .dashboard-panel {
+            background: white;
+            border: 1px solid #d8e2dc;
+            border-radius: 16px;
+            padding: 22px;
+            min-width: 0;
+        }
+
+        .panel-heading {
+            font-size: 23px;
+            margin: 0 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chart-container {
+            max-width: 440px;
+            height: 300px;
+            margin: auto;
+        }
+
+        .representative-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .representative-card {
+            border: 1px solid #e1e9e4;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            background: #fbfdfb;
+        }
+
+        .representative-icon {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .representative-card h3 {
+            margin: 8px 0;
+            color: #176b3e;
+        }
+
+        .representative-card p {
+            color: #68736d;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .report-status {
+            display: inline-block;
+            background: #fff0d8;
+            color: #9a5b00;
+            padding: 9px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .recent-section {
+            background: white;
+            border: 1px solid #d8e2dc;
+            border-radius: 16px;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        .recent-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+
+        .recent-heading h2 {
+            font-size: 23px;
+            margin: 0;
+        }
+
+        .view-all {
+            color: #176b3e;
+            border: 1px solid #176b3e;
+            padding: 10px 17px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .complaints-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .complaints-table th {
+            background: #dff3e7;
+            padding: 14px;
+            text-align: left;
+        }
+
+        .complaints-table td {
+            padding: 13px;
+            border-bottom: 1px solid #e2e8e4;
+        }
+
+        .status-label {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .pending {
+            background: #fff0d8;
+            color: #c46a00;
+        }
+
+        .in-progress {
+            background: #dceeff;
+            color: #0874d1;
+        }
+
+        .resolved {
+            background: #dff8e3;
+            color: #16833a;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #777;
+            padding: 25px;
+        }
+
+        @media (max-width: 900px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard-middle {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .representative-box {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-title h1 {
+                font-size: 27px;
+            }
+
+            .dashboard-nav {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="dashboard-header">
+
+    <div class="brand">🌱 CleanTrack</div>
+
+    <nav class="dashboard-nav">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('report') }}">Report</a>
+        <a href="{{ url_for('track') }}">Track</a>
+        <a href="{{ url_for('about') }}">About</a>
+    </nav>
+
+</header>
+
+<main class="dashboard-container">
+
+    <!-- DASHBOARD TITLE -->
+
+    <section class="dashboard-title">
+
+        <div>
+            <h1>📊 User Dashboard</h1>
+            <p>View your complaints, their status and activity.</p>
+        </div>
+
+        <div class="area-label">
+            📍 Your Complaint Overview
+        </div>
+
+    </section>
+
+    <!-- STATISTICS CARDS -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon total-icon">📋</div>
+            <div>
+                <h3>Total Complaints</h3>
+                <div class="stat-number">{{ total_complaints }}</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon pending-icon">🕒</div>
+            <div>
+                <h3>Pending Complaints</h3>
+                <div class="stat-number">{{ pending_complaints }}</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon progress-icon">🔄</div>
+            <div>
+                <h3>In Progress</h3>
+                <div class="stat-number">{{ in_progress_complaints }}</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon resolved-icon">✔️</div>
+            <div>
+                <h3>Resolved Complaints</h3>
+                <div class="stat-number">{{ resolved_complaints }}</div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- GRAPH AND REPRESENTATIVE REPORT -->
+
+    <section class="dashboard-middle">
+
+        <div class="dashboard-panel">
+
+            <h2 class="panel-heading">
+                📊 Complaint Status Overview
+            </h2>
+
+            <div class="chart-container">
+                <canvas id="complaintChart"></canvas>
+            </div>
+
+        </div>
+
+        <div class="dashboard-panel">
+
+            <h2 class="panel-heading">
+                🏛️ Report to MLA & MP
+            </h2>
+
+            <p style="text-align:center; color:#59645e; line-height:1.6;">
+                Your complaint summary can be prepared for
+                your area's elected representatives.
+            </p>
+
+            <div class="representative-box">
+
+                <div class="representative-card">
+
+                    <div class="representative-icon">🏛️</div>
+
+                    <h3>MLA</h3>
+
+                    <p>Constituency representative</p>
+
+                    <span class="report-status">
+                        Report Not Sent
+                    </span>
+
+                </div>
+
+                <div class="representative-card">
+
+                    <div class="representative-icon">🏛️</div>
+
+                    <h3>MP</h3>
+
+                    <p>Parliamentary representative</p>
+
+                    <span class="report-status">
+                        Report Not Sent
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- RECENT ACTIVITY -->
+
+    <section class="recent-section">
+
+        <div class="recent-heading">
+
+            <h2>🕘 Recent Activity</h2>
+
+            <a href="{{ url_for('track') }}" class="view-all">
+                View All →
+            </a>
+
+        </div>
+
+        {% if recent_complaints %}
+
+        <table class="complaints-table">
+
+            <thead>
+                <tr>
+                    <th>Complaint ID</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for complaint in recent_complaints %}
+
+                <tr>
+                    <td>{{ complaint.complaint_id }}</td>
+
+                    <td>{{ complaint.category }}</td>
+
+                    <td>{{ complaint.location }}</td>
+
+                    <td>
+                        {% set current_status = complaint.status|lower %}
+
+                        {% if current_status == "resolved" %}
+                            <span class="status-label resolved">
+                                Resolved
+                            </span>
+
+                        {% elif current_status == "in progress" %}
+                            <span class="status-label in-progress">
+                                In Progress
+                            </span>
+
+                        {% else %}
+                            <span class="status-label pending">
+                                {{ complaint.status }}
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ complaint.created_at }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p class="empty-message">
+            No complaints submitted yet.
+        </p>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+<script>
+
+    const chartCanvas =
+        document.getElementById("complaintChart");
+
+    new Chart(chartCanvas, {
+
+        type: "doughnut",
+
+        data: {
+
+            labels: [
+                "Pending",
+                "In Progress",
+                "Resolved"
+            ],
+
+            datasets: [{
+
+                data: [
+                    {{ pending_complaints }},
+                    {{ in_progress_complaints }},
+                    {{ resolved_complaints }}
+                ],
+
+                backgroundColor: [
+                    "#f59e0b",
+                    "#1683ed",
+                    "#20a34a"
+                ],
+
+                borderColor: "#ffffff",
+                borderWidth: 3,
+                hoverOffset: 8
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "55%",
+
+            plugins: {
+
+                legend: {
+                    position: "bottom"
+                }
+
+            }
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

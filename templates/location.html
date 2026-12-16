@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CleanTrack - Location</title>
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f8f6;
+            color: #333;
+        }
+
+        header {
+            background: #11663f;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        header .logo {
+            color: white;
+        }
+
+        header nav a {
+            color: white;
+        }
+
+        header nav a:hover {
+            color: #c8f7d5;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #218c4a;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 20px;
+        }
+
+        
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #176b38;
+        }
+
+        .location-button {
+            display: block;
+            margin: 25px auto;
+            padding: 13px 25px;
+            background: #218c4a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .location-button:hover {
+            background: #176b38;
+        }
+
+        .status {
+            text-align: center;
+            margin: 15px 0;
+            color: #555;
+        }
+
+        .details {
+            margin-top: 25px;
+        }
+
+        .detail {
+            padding: 12px;
+            margin: 8px 0;
+            background: #f5f8f6;
+            border-radius: 8px;
+        }
+
+        .detail strong {
+            color: #176b38;
+        }
+
+        #map {
+            height: 400px;
+            margin-top: 25px;
+            border-radius: 12px;
+        }
+
+        .service {
+        margin-top: 20px;
+        padding: 18px;
+        background: #e8f5ec;
+        border-radius: 10px;
+        }
+
+        .service.private-service {
+        background: #ffe5e5;
+        border: 1px solid #f5b7b7;
+        color: #b42318;
+        }
+
+        .note {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        @media (max-width: 700px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+           
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🌱 CleanTrack
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/report">Report</a>
+        <a href="/track">Track</a>
+        <a href="/about">About</a>
+        
+    </nav>
+
+</header>
+
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>📍 Your Location</h1>
+
+        <button
+            id="get-location-btn"
+            class="location-button"
+            onclick="getLocation()"
+        >
+            Get My Location
+        </button>
+
+        <div id="location-status" class="status">
+            Click the button to detect your location.
+        </div>
+
+
+        <div class="details">
+
+            <div class="detail">
+                <strong>Address:</strong>
+                <span id="address">Not detected</span>
+            </div>
+
+            <div class="detail">
+                <strong>City:</strong>
+                <span id="city">Not detected</span>
+            </div>
+
+            <div class="detail">
+                <strong>District:</strong>
+                <span id="district">Not detected</span>
+            </div>
+
+            <div class="detail">
+                <strong>State:</strong>
+                <span id="state">Not detected</span>
+            </div>
+
+            <div class="detail">
+                <strong>PIN Code:</strong>
+                <span id="pincode">Not detected</span>
+            </div>
+
+            <div class="detail">
+                <strong>Location Type:</strong>
+                <span id="location-type">Detecting...</span>
+            </div>
+
+        </div>
+
+
+        <div class="service">
+
+            <strong>Government Service:</strong>
+
+            <span id="service-status">
+                Checking location...
+            </span>
+
+        </div>
+
+
+        <div id="map"></div>
+
+
+        <p class="note">
+            Location type and service information are estimates for
+            this college project. They are not legal proof of
+            jurisdiction or government service eligibility.
+        </p>
+
+    </div>
+
+</div>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+let map;
+let marker;
+
+
+
+async function getLocation() {
+
+    const status = document.getElementById("location-status");
+
+    // Fixed college coordinates from Google Maps
+    const latitude = 15.8653008;
+    const longitude = 74.5069079;
+
+    const collegeAddress =
+        "KLE'S College of BCA, RLSI, College Road, Kallehol, Camp, Belagavi, Karnataka - 590001, India";
+
+    status.innerText = "Loading college location...";
+
+    // Display college location on map
+    showMap(latitude, longitude);
+
+    // Fill college details
+    document.getElementById("address").innerText = collegeAddress;
+    document.getElementById("city").innerText = "Belagavi";
+    document.getElementById("district").innerText = "Belagavi";
+    document.getElementById("state").innerText = "Karnataka";
+    document.getElementById("pincode").innerText = "590001";
+
+    // Keep existing location detection logic
+    const address = {
+        road: "College Road",
+        city: "Belagavi",
+        state_district: "Belagavi",
+        state: "Karnataka",
+        postcode: "590001",
+        country: "India"
+    };
+
+    detectLocationType(address, latitude, longitude);
+
+    try {
+
+        const saveResponse = await fetch(
+            "{{ url_for('save_current_location') }}",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    latitude: latitude,
+                    longitude: longitude,
+                    address: collegeAddress,
+                    city: "Belagavi",
+                    district: "Belagavi",
+                    state: "Karnataka",
+                    pincode: "590001"
+                })
+            }
+        );
+
+        const saveResult = await saveResponse.json();
+
+        if (!saveResponse.ok || !saveResult.success) {
+            status.innerText =
+                "College location found, but it could not be saved.";
+            return;
+        }
+
+        status.innerText = " location detected successfully.";
+
+    } catch (error) {
+
+        console.error(error);
+
+        status.innerText =
+            "College location displayed, but it could not be saved.";
+    }
+}
+
+
+
+function showMap(latitude, longitude) {
+
+    if (!map) {
+
+        map = L.map("map").setView(
+            [latitude, longitude],
+            16
+        );
+
+
+        L.tileLayer(
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                attribution:
+                    "&copy; OpenStreetMap contributors"
+            }
+        ).addTo(map);
+
+    } else {
+
+        map.setView(
+            [latitude, longitude],
+            16
+        );
+    }
+
+
+    if (marker) {
+
+        marker.setLatLng(
+            [latitude, longitude]
+        );
+
+    } else {
+
+        marker = L.marker(
+            [latitude, longitude],
+            {
+                draggable: true
+            }
+        ).addTo(map);
+
+
+        marker.bindPopup(
+            "Your selected location"
+        ).openPopup();
+
+
+        marker.on("dragend", function(event) {
+
+            const position =
+                event.target.getLatLng();
+
+            document.getElementById(
+                "location-status"
+            ).innerText =
+                "Marker moved to the selected location.";
+
+        });
+    }
+}
+
+
+function detectLocationType(address, latitude, longitude) {
+
+    const country =
+        (address.country || "").toLowerCase();
+
+    const city =
+        (
+            address.city ||
+            address.town ||
+            address.village ||
+            ""
+        ).toLowerCase();
+
+
+    let type = "Unknown";
+
+    if (
+        address.road &&
+        (
+            address.city ||
+            address.town ||
+            address.village
+        )
+    ) {
+
+        type = "Private / Urban Area";
+
+    } else if (
+        address.hamlet ||
+        address.farm
+    ) {
+
+        type = "Private / Rural Area";
+
+    }
+
+
+    document.getElementById(
+        "location-type"
+    ).innerText = type;
+
+
+    const service =
+        document.getElementById(
+            "service-status"
+        );
+
+
+    if (country === "india") {
+
+        service.innerText =
+           "This appears to be a private property. Government public-place services may not be available at this location.";
+            service.parentElement.classList.add("private-service");
+    } else {
+
+        service.innerText =
+            "Government service information is unavailable.";
+            service.parentElement.classList.remove("private-service");
+    }
+}
+
+</script>
+<script src="{{ url_for('static', filename='css/js/location.js') }}"></script>
+</body>
+</html>

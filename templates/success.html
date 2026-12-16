@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CleanTrack - Complaint Submitted</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f8f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .box {
+            width: 90%;
+            max-width: 550px;
+            background: white;
+            padding: 45px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .check {
+            font-size: 60px;
+        }
+
+        h1 {
+            color: #218c4a;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .complaint-id {
+            margin: 25px 0;
+            padding: 18px;
+            background: #e8f5ec;
+            border-radius: 10px;
+        }
+
+        .complaint-id strong {
+            display: block;
+            color: #176b38;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .complaint-id span {
+            font-size: 24px;
+            font-weight: bold;
+            color: #218c4a;
+        }
+
+        .buttons a {
+            display: inline-block;
+            padding: 12px 20px;
+            margin: 6px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .home {
+            background: #218c4a;
+            color: white;
+        }
+
+        .track {
+            border: 2px solid #218c4a;
+            color: #218c4a;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <div class="check">✅</div>
+
+    <h1>Complaint Submitted!</h1>
+
+    <p>
+        Your complaint has been successfully submitted.
+    </p>
+
+    <p>
+        Please save your Complaint ID to track its progress.
+    </p>
+
+    <div class="complaint-id">
+
+        <strong>YOUR COMPLAINT ID</strong>
+
+        <span>
+            {{ complaint_id }}
+        </span>
+
+    </div>
+
+    <div class="buttons">
+
+        <a href="/" class="home">
+            Go to Home
+        </a>
+
+        <a href="/track" class="track">
+            Track Complaint
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

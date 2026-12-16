@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CleanTrack</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header class="home-header">
+
+    <div class="logo">
+        🌱 CleanTrack
+    </div>
+
+    <nav>
+
+        <a href="/">Home</a>
+
+        <a href="/report">
+            Report
+        </a>
+
+        <a href="/track">
+            Track
+        </a>
+
+        <a href="/about">
+            About
+        </a>
+        <a href="/profile" class="profile-icon">
+            <svg viewBox="0 0 100 100" width="28" height="28"
+                 xmlns="http://www.w3.org/2000/svg">
+
+            <circle cx="50" cy="50" r="49" fill="#FFFFFF"/>
+
+            <circle cx="50" cy="34" r="18" fill="#11663f"/>
+
+            <path d="M17 88 C17 67 31 54 50 54
+                 C69 54 83 67 83 88
+                 Z" fill="#11663f"/>
+            </svg>
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div>
+
+        <h1>
+            Report a problem.
+            <br>
+            Track the solution.
+        </h1>
+
+        <p>
+            Report garbage and cleanliness
+            problems in your area using
+            photo and location.
+        </p>
+
+        <a class="button" href="/report">
+            📸 Report Issue
+        </a>
+
+        <a class="button secondary" href="/track">
+            🔎 Track Complaint
+        </a>
+
+    </div>
+
+
+    <div class="hero-card">
+
+        <div class="emoji">
+            🗑️
+        </div>
+
+        <h2>
+            CleanTrack
+        </h2>
+
+        <p>
+            Photo → Location →
+            Authority → Status
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="features">
+
+
+    <!-- PHOTO -->
+     <a href="{{ url_for('photo_evidence')}}" class="feature-card">
+     
+        <div class="feature-icon">
+            📷
+        </div>
+
+        <h3>
+            Photo Evidence
+        </h3>
+
+        <p>
+            Upload a photo of the
+            cleanliness problem.
+        </p>
+        
+    </a>
+
+
+    <!-- LOCATION -->
+   
+    <a href="/location"
+       class="feature-card">
+
+        <div class="feature-icon">
+            📍
+        </div>
+
+        <h3>
+            Location
+        </h3>
+
+        <p>
+            Capture the location
+            where the problem was reported.
+        </p>
+
+    </a>
+
+
+    <!-- AUTHORITY -->
+    <a href="{{ url_for('authority')}}" class="feature-card">
+   
+
+        <div class="feature-icon">
+            🏢
+        </div>
+
+        <h3>
+            Authority
+        </h3>
+
+        <p>
+            See responsible authorities,
+            officers and their duties.
+        </p>
+
+    </a>
+
+
+    <!-- TRACK -->
+
+    <a href="/track"
+       class="feature-card">
+
+        <div class="feature-icon">
+            🔎
+        </div>
+
+        <h3>
+            Track
+        </h3>
+
+        <p>
+            Track complaint progress
+            and officer response.
+        </p>
+
+    </a>
+
+
+    <!-- STRAY ANIMALS -->
+
+    <a href="{{ url_for('stray_animals') }}"
+       class="feature-card">
+
+        <div class="feature-icon">
+            🐕
+        </div>
+
+        <h3>
+            Stray Animals
+        </h3>
+
+        <p>
+            Report stray animals and
+            request rescue assistance.
+        </p>
+
+    </a>
+
+
+    <!-- INFRASTRUCTURE -->
+
+    <a href="{{ url_for('infrastructure') }}" class="feature-card">
+
+    <div class="feature-icon">🏗️</div>
+
+    <h3>Infrastructure</h3>
+
+    <p>
+        Report damaged roads,sidewalks or any public infrastructure problems.
+    </p>
+
+</a>
+
+
+    <!-- INSTALLATION -->
+    <a href="{{ url_for('installation') }}" class="feature-card">
+   
+
+        <div class="feature-icon">
+            🛠️
+        </div>
+
+        <h3>
+            Installation
+        </h3>
+
+        <p>
+            Report missing or required
+            public facilities and installations.
+        </p>
+
+    </a>
+
+<!-- DASHBOARD -->
+
+<a href="{{ url_for('dashboard') }}" class="feature-card">
+
+    <div class="feature-icon">
+        📊
+    </div>
+
+    <h3>
+        Dashboard
+    </h3>
+
+    <p>
+        View your complaints,
+        status and activity.
+    </p>
+
+</a>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+
+        <!-- ABOUT CLEANTRACK -->
+
+        <div class="footer-section">
+
+            <h3>
+                🌱 CleanTrack
+            </h3>
+
+            <p>
+                Report problems. Track solutions.
+                Together for a cleaner community.
+            </p>
+
+        </div>
+
+
+        <!-- QUICK LINKS -->
+
+        <div class="footer-section">
+
+            <h3>
+                Quick Links
+            </h3>
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/report">
+                Report Issue
+            </a>
+
+            <a href="/track">
+                Track Complaint
+            </a>
+
+            <a href="/about">
+                About
+            </a>
+
+            <a href="/profile">
+                Profile
+            </a>
+
+        </div>
+
+
+        <!-- HOW IT WORKS -->
+
+        <div class="footer-section">
+
+            <h3>
+                How It Works
+            </h3>
+
+            <p>
+                📷 Photo Evidence
+            </p>
+
+            <p>
+                📍 Location
+            </p>
+
+            <p>
+                🏢 Authority
+            </p>
+
+            <p>
+                📊 Track Status
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 CleanTrack. College Project Prototype.
+        </p>
+
+    </div>
+
+</footer>
+
+
+</body>
+
+</html>

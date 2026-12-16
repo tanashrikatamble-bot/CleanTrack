@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Responsible Authority - CleanTrack</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .authority-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .authority-heading {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .authority-description {
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .authority-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #2e8b57;
+        }
+
+        .authority-card h2 {
+            margin-top: 0;
+            margin-bottom: 18px;
+            color: #236b43;
+        }
+
+        .authority-card p {
+            line-height: 1.7;
+            margin: 10px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .authority-card ul {
+            padding-left: 25px;
+            line-height: 1.9;
+        }
+
+        .authority-label {
+            font-weight: bold;
+            color: #333333;
+        }
+
+        .authority-note {
+            background: #f0f8f2;
+            border-left: 4px solid #2e8b57;
+            padding: 14px;
+            border-radius: 6px;
+            line-height: 1.7;
+        }
+
+        .verification-note {
+            color: #666666;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .authority-container {
+                padding: 12px;
+                margin: 15px auto;
+            }
+
+            .authority-card {
+                padding: 16px;
+            }
+
+            .authority-heading {
+                font-size: 25px;
+            }
+            header {
+            background: #11663f;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            }
+
+header .logo {
+    color: white;
+}
+
+header nav a {
+    color: white;
+}
+
+header nav a:hover {
+    color: #c8f7d5;
+}
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="home-header">
+        <div class="logo">
+            🌱 CleanTrack
+        </div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('report') }}">Report</a>
+            <a href="{{ url_for('track') }}">Track</a>
+            <a href="{{ url_for('about') }}">About</a>
+        </nav>
+    </header>
+
+
+    <main class="authority-container">
+
+        <h1 class="authority-heading">
+            🏢 Responsible Authority
+        </h1>
+        <p class="authority-description">
+    Find the authorities responsible for your current area,
+    including municipal services and public cleanliness.
+</p>
+
+<!-- AUTHORITY LOCATION SEARCH -->
+
+<section class="authority-card">
+    <h2>📍 Find Authorities for an Area</h2>
+
+    <label for="authority-address">
+        Enter  Valid Address 
+    </label>
+
+    <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
+        <input
+            type="text"
+            id="authority-address"
+            placeholder="Enter address or PIN code"
+            style="flex: 1; min-width: 200px; padding: 12px; border: 1px solid #ccc; border-radius: 6px;"
+        >
+
+        <button
+            type="button"
+            id="detect-authority-location"
+            title="Detect my current location"
+            style="padding: 10px 15px; background: #2e8b57; color: white; border: none; border-radius: 6px; cursor: pointer;"
+        >
+            📍
+        </button>
+
+        <button
+            type="button"
+            id="search-authority-btn"
+            style="padding: 10px 15px; background: #236b43; color: white; border: none; border-radius: 6px; cursor: pointer;"
+        >
+            Search
+        </button>
+    </div>
+
+    <p id="authority-location-status">
+        Enter an valid address , or click 📍 to detect your location.
+    </p>
+</section>
+
+        <!-- MLA DETAILS -->
+
+        <section class="authority-card">
+
+            <h2>🏛️ Member of Legislative Assembly (MLA)</h2>
+
+            <p>
+                <span class="authority-label">Current MLA:</span>
+                <span id="mla-name">{{ authority.mla_name | default('Unable to verify') }}</span>
+            </p>
+
+            <p>
+                <span class="authority-label">Role:</span>
+                Represents the constituency in the State
+                Legislative Assembly and raises local issues.
+            </p>
+
+            <p>
+                <span class="authority-label">Complaint Escalation:</span>
+                If the complaint is not addressed within 15 days,
+        It will automatically escalated to the MLA of your located area
+            </p>
+
+            <p class="verification-note">
+                The MLA's name must be verified using the
+                identified assembly constituency and a reliable source.
+            </p>
+
+        </section>
+
+
+        <!-- MP DETAILS -->
+
+        <section class="authority-card">
+
+            <h2>🏛️ Member of Parliament (MP)</h2>
+
+            <p>
+                <span class="authority-label">Current MP:</span>
+                <span id="mp-name">{{ authority.mp_name | default('Unable to verify') }}</span>
+            </p>
+
+            <p>
+                <span class="authority-label">Role:</span>
+                Represents the parliamentary constituency
+                in the Parliament of India.
+            </p>
+
+            <p>
+                <span class="authority-label">Complaint Escalation:</span>
+                 If the complaint is not addressed within 15 days,
+        It will automatically escalated to the MP of your located area
+            </p>
+
+            <p class="verification-note">
+                The MP's name must be verified using the
+                identified parliamentary constituency and a reliable source.
+            </p>
+
+        </section>
+
+
+        <!-- MUNICIPALITY DETAILS -->
+
+        <section class="authority-card">
+
+            <h2>🏢 Municipality / Municipal Officers</h2>
+
+            <p>
+                <span class="authority-label">Department:</span>
+                <span id="authority-department">{{ authority.department | default('Municipal Corporation') }}</span>
+            </p>
+
+            <p>
+                <span class="authority-label">Officer Name:</span>
+                <span id="authority-officer">{{ authority.officer_name | default('Shri Kartik M(Head of Belagavi City Corporation)
+                    ') }}</span>
+            </p>
+
+            <p>
+                <span class="authority-label">Assigned PIN Code:</span>
+                <span id="authority-pincode">{{ authority.pincode | default('590001') }}</span>
+            </p>
+
+            <p>
+            <span class="authority-label">Allocated Area / Ward:</span>
+            <span id="authority-allocated-area">Not available</span>
+            </p>
+
+            <p>
+                <span class="authority-label">Main Duties:</span>
+            </p>
+
+            <ul>
+                <li>Garbage collection and disposal.</li>
+                <li>Public cleanliness and street cleaning.</li>
+                <li>Waste management.</li>
+                <li>Handling sanitation complaints.</li>
+                <li>Maintaining public places.</li>
+                <li>Coordinating local sanitation activities.</li>
+            </ul>
+
+        </section>
+
+
+        <!-- SANITATION STAFF -->
+
+        <section class="authority-card">
+
+            <h2>🧹 Sanitation Staff</h2>
+
+            <p>
+                Sanitation staff handle field-level cleaning,
+                waste collection, and maintenance of public areas.
+            </p>
+
+            <p>
+                <span class="authority-label">Staff Names   :</span>
+                Not available
+            </p>
+
+            <p>
+                <span class="authority-label">Post         :</span>
+                Sanitation Worker
+            </p>
+
+            <p>
+                <span class="authority-label">Assigned Area:</span>
+                To be assigned according to the relevant ward or area.
+            </p>
+
+            <p>
+                <span class="authority-label">Working Hours:</span>
+                According to the local authority's work schedule.
+            </p>
+
+            <p>
+                <span class="authority-label">Main Work    :</span>
+                Garbage collection, street cleaning, waste removal,
+                and cleaning public places.
+            </p>
+
+            <p>
+                <span class="authority-label">Current Work :</span>
+                Maintaining cleanliness in the assigned area.
+            </p>
+
+        
+
+
+
+            <p>
+                <span class="authority-label">Responsibilities:</span>
+            </p>
+
+            <ul>
+                <li>Collecting waste from assigned locations.</li>
+                <li>Cleaning streets and public areas.</li>
+                <li>Reporting sanitation problems.</li>
+                <li>Supporting waste segregation and disposal.</li>
+                <li>Updating work progress when required.</li>
+            </ul>
+
+            <p class="verification-note">
+                Actual staff names, assigned wards, and working
+                schedules must be supplied by the relevant municipality.
+            </p>
+
+        </section>
+
+
+        <!-- CLEANTRACK RESPONSIBILITY -->
+
+        <section class="authority-card">
+
+            <h2>📌 CleanTrack Responsibility</h2>
+
+            <p>
+                CleanTrack helps users report cleanliness issues,
+                submit photo evidence, and track complaint status.
+            </p>
+
+            <p>
+                Complaints can be assigned to the relevant authority
+                using available location information, including the
+                PIN code and assigned department.
+            </p>
+
+            <div class="authority-note">
+
+                <strong>Important Note:</strong>
+
+                CleanTrack is a college project prototype.
+                It is not currently connected to an official
+                government complaint management system.
+                Representative names, municipal officer details,
+                and sanitation staff information must be verified
+                before being presented as official information.
+
+            </div>
+
+        </section>
+
+
+    </main>
+<script src="{{ url_for('static', filename='css/js/authority.js') }}"></script>
+</body>
+
+</html>

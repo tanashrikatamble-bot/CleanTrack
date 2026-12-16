@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CleanTrack - About</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f8f6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: #11663f;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: white;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            margin-left: 20px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #c8f7d5;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #176b38;
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .intro {
+            text-align: center;
+            font-size: 17px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            color: #218c4a;
+            margin-top: 30px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* Feature Cards */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .feature {
+            background: #f3faf5;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #218c4a;
+        }
+
+        .feature h3 {
+            color: #176b38;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            margin-bottom: 0;
+            color: #555;
+        }
+
+        /* How It Works */
+        .steps {
+            margin-top: 20px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .step-number {
+            min-width: 35px;
+            height: 35px;
+            background: #218c4a;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .step p {
+            margin: 5px 0;
+        }
+
+        /* Highlight */
+        .notice {
+            margin-top: 35px;
+            padding: 22px;
+            background: #eaf7ed;
+            border-left: 5px solid #218c4a;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .notice h2 {
+            margin-top: 0;
+        }
+
+        .tagline {
+            color: #176b38;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #176b38;
+            color: white;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+
+            .container {
+                margin: 20px auto;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">🌱 CleanTrack</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/report">Report</a>
+            <a href="/track">Track</a>
+            <a href="/about">About</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <!-- About Content -->
+    <div class="container">
+        <div class="card">
+
+            <h1>About CleanTrack 🌱</h1>
+
+            <p class="intro">
+                CleanTrack is a smart civic issue reporting platform designed
+                to connect citizens with local authorities. It provides a
+                simple digital way to report public issues, upload photo
+                evidence, and track complaint progress.
+                Our goal is to encourage citizen participation and help build
+                cleaner, safer, and better-organized communities.
+            </p>
+
+            <h2>🎯 Our Mission</h2>
+            <p>
+                Our mission is to make civic issue reporting easier and more
+                accessible. We aim to encourage citizens to participate in
+                improving their surroundings by providing a platform where
+                problems can be reported and followed up.
+            </p>
+
+            <h2>🌍 Our Vision</h2>
+            <p>
+                Our vision is to create cleaner, safer, and more responsible
+                communities where every reported issue receives attention.
+                We believe that technology and citizen participation can make
+                a positive difference in society.
+            </p>
+
+            <h2>✨ Key Features</h2>
+
+            <div class="features">
+
+                <div class="feature">
+                    <h3>📢 Civic Issue Reporting</h3>
+                    <p>
+                        Citizens can report public problems and submit
+                        complaints through the platform.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <h3>📸 Photo Evidence</h3>
+                    <p>
+                        Users can upload photographs to provide visual
+                        evidence of reported issues.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <h3>📍 Location Tracking</h3>
+                    <p>
+                        Location details help identify where an issue
+                        has been reported.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <h3>🐾 Stray Animal Reporting</h3>
+                    <p>
+                        Users can report stray animal-related concerns
+                        and provide relevant information.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <h3>🏗️ Infrastructure Complaints</h3>
+                    <p>
+                        Citizens can report infrastructure problems
+                        such as damaged roads and public facilities.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <h3>🗑️ Installation Requests</h3>
+                    <p>
+                        Users can request public installations such as
+                        dustbins, cameras, and notice boards.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <h3>📊 Complaint Tracking</h3>
+                    <p>
+                        Users can check the progress of their submitted
+                        complaints through their complaint ID.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <h3>🏛️ Authority Dashboard</h3>
+                    <p>
+                        The authority interface helps officers view
+                        and manage complaints.
+                    </p>
+                </div>
+
+            </div>
+
+            <h2>🔄 How CleanTrack Works</h2>
+
+            <div class="steps">
+
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <p>
+                        <strong>Report an Issue:</strong>
+                        Citizens submit a complaint with the necessary details.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <p>
+                        <strong>Submit Evidence:</strong>
+                        Users can upload photographs and provide location details.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <p>
+                        <strong>Authority Review:</strong>
+                        The relevant authority can view and manage reported complaints.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <p>
+                        <strong>Track Progress:</strong>
+                        Citizens can follow the status of their complaints.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="notice">
+                <h2>💚 Why CleanTrack?</h2>
+                <p>
+                    Because every small problem deserves attention,
+                    and every citizen deserves a way to be heard.
+                    Together, we can contribute towards a cleaner
+                    and better tomorrow.
+                </p>
+            </div>
+
+            <div class="tagline">
+                CleanTrack – Together for a Cleaner Tomorrow 🌱
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>CleanTrack 🌱</strong></p>
+        <p>Developed as a College Project Prototype</p>
+        <p>© 2026 CleanTrack. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

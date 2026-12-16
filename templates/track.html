@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CleanTrack - Track Complaint</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            color: #333;
+        }
+
+        header {
+            background: #fff;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #218c4a;
+            white-space: nowrap;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+        }
+
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+            color: #176b38;
+            text-align: center;
+            font-size: 30px;
+        }
+
+        /* SEARCH CARD */
+
+        .search-box {
+            background: #fff;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+        }
+
+        .search-box h2 {
+            margin: 0 0 20px;
+            font-size: 25px;
+            color: #343b46;
+        }
+
+        .search-box form {
+            display: flex;
+            gap: 12px;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #d7ded9;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #218c4a;
+            box-shadow: 0 0 0 3px rgba(33, 140, 74, 0.1);
+        }
+
+        .search-box button {
+            padding: 13px 24px;
+            border: none;
+            border-radius: 9px;
+            background: #176b46;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: #105538;
+        }
+
+        /* COMPLAINT CARD */
+
+        .complaint {
+            background: #fff;
+            padding: 30px;
+            margin-bottom: 28px;
+            border-radius: 13px;
+            box-shadow: 0 3px 14px rgba(0, 0, 0, 0.07);
+        }
+
+        .complaint-header {
+            padding-bottom: 18px;
+            border-bottom: 1px solid #edf0ee;
+        }
+
+        .complaint-header h2 {
+            margin: 0;
+            color: #343b46;
+            font-size: 27px;
+            overflow-wrap: anywhere;
+        }
+
+        .complaint-details {
+            padding: 15px 0;
+        }
+
+        .complaint-details p {
+            margin: 10px 0;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .complaint-details strong {
+            color: #555d67;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: #e8f5ec;
+            color: #176b38;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* PHOTO */
+
+        .photo-section {
+            margin-top: 12px;
+        }
+
+        .photo-section img {
+            display: block;
+            width: 100%;
+            max-width: 780px;
+            max-height: 480px;
+            object-fit: contain;
+            object-position: center;
+            margin: 0 auto;
+            border-radius: 12px;
+            background: #f0f2f0;
+        }
+
+        .no-photo {
+            padding: 25px;
+            text-align: center;
+            background: #f5f7f5;
+            border-radius: 10px;
+            color: #777;
+        }
+
+        /* OFFICER RESPONSE */
+
+        .officer-response {
+            margin-top: 28px;
+            padding: 24px 10px;
+            border-top: 1px solid #edf0ee;
+        }
+
+        .officer-response h3 {
+            margin: 0 0 18px;
+            color: #46505c;
+            font-size: 22px;
+        }
+
+        .officer-response p {
+            line-height: 1.7;
+            color: #68717c;
+            overflow-wrap: anywhere;
+        }
+
+        /* PROGRESS TIMELINE */
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #edf0ee;
+        }
+
+        .timeline-step {
+            text-align: center;
+            color: #a0a6ad;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .timeline-step .marker {
+            display: block;
+            width: 25px;
+            height: 25px;
+            margin: 0 auto 9px;
+            border: 2px solid #cbd2cd;
+            border-radius: 50%;
+            line-height: 21px;
+            font-size: 14px;
+        }
+
+        .timeline-step.completed {
+            color: #218c4a;
+            font-weight: bold;
+        }
+
+        .timeline-step.completed .marker {
+            background: #218c4a;
+            border-color: #218c4a;
+            color: #fff;
+        }
+
+        .timeline-step.current {
+            color: #176b38;
+            font-weight: bold;
+        }
+
+        .timeline-step.current .marker {
+            border: 3px solid #218c4a;
+            color: #218c4a;
+            background: #e8f5ec;
+            line-height: 19px;
+        }
+
+        /* EMPTY AND FLASH MESSAGES */
+
+        .empty {
+            text-align: center;
+            background: #fff;
+            padding: 40px 25px;
+            border-radius: 12px;
+            color: #666;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .empty h3 {
+            color: #343b46;
+        }
+
+        .flash-message {
+            background: #fff4e5;
+            border-left: 4px solid #e6a23c;
+            color: #805b20;
+            padding: 13px 16px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 5px;
+            color: #218c4a;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 18px 5%;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .container {
+                margin: 22px auto;
+                padding: 0 12px;
+            }
+
+            .page-title {
+                font-size: 25px;
+            }
+
+            .search-box,
+            .complaint {
+                padding: 20px;
+            }
+
+            .search-box form {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                width: 100%;
+            }
+
+            .complaint-header h2 {
+                font-size: 22px;
+            }
+
+            .timeline {
+                gap: 4px;
+            }
+
+            .timeline-step {
+                font-size: 11px;
+            }
+
+            .timeline-step .marker {
+                width: 23px;
+                height: 23px;
+                line-height: 19px;
+            }
+        }
+        header {
+    background: #11663f;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+header .logo {
+    color: white;
+}
+
+header nav a {
+    color: white;
+}
+
+header nav a:hover {
+    color: #c8f7d5;
+}
+    </style>
+</head>
+
+<body>
+
+<header class="home-header">
+    <div class="logo">🌱 CleanTrack</div>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('report') }}">Report</a>
+        <a href="{{ url_for('track') }}">Track</a>
+        <a href="{{ url_for('about') }}">About</a>
+        
+    </nav>
+</header>
+
+<main class="container">
+
+    <h1 class="page-title">Track Your Complaints</h1>
+
+    <!-- SEARCH COMPLAINT -->
+
+    <section class="search-box">
+        <h2>📊 Track Complaint</h2>
+
+        <form action="{{ url_for('track') }}" method="GET">
+            <input
+                type="text"
+                name="keyword"
+                placeholder="Enter complaint ID, city, PIN, category or location"
+                value="{{ request.args.get('keyword', '') }}"
+                aria-label="Search complaints"
+            >
+
+            <button type="submit">Track Complaint</button>
+        </form>
+    </section>
+
+    {% if complaints %}
+
+        {% for complaint in complaints %}
+
+            {% set status_text = (complaint["status"] or "Submitted") | lower %}
+
+            {% if status_text in ["resolved", "completed", "closed"] %}
+                {% set current_stage = 3 %}
+            {% elif status_text in ["in progress", "in_progress", "processing"] %}
+                {% set current_stage = 2 %}
+            {% elif status_text in ["assigned", "accepted"] %}
+                {% set current_stage = 1 %}
+            {% else %}
+                {% set current_stage = 0 %}
+            {% endif %}
+
+            <article class="complaint">
+
+                <!-- COMPLAINT ID -->
+
+                <div class="complaint-header">
+                    <h2>{{ complaint["complaint_id"] }}</h2>
+                </div>
+
+                <!-- COMPLAINT INFORMATION -->
+
+                <div class="complaint-details">
+
+                    <p>
+                        <strong>Issue:</strong>
+                        {{ complaint["category"] or "Not provided" }}
+                    </p>
+
+                    <p>
+                        <strong>Description:</strong>
+                        {{ complaint["description"] or "Not provided" }}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ complaint["location"] or "Not provided" }}
+                    </p>
+
+                    {% if complaint["city"] %}
+                    <p>
+                        <strong>City / Town / Village:</strong>
+                        {{ complaint["city"] }}
+                    </p>
+                    {% endif %}
+
+                    {% if complaint["pincode"] %}
+                    <p>
+                        <strong>PIN Code:</strong>
+                        {{ complaint["pincode"] }}
+                    </p>
+                    {% endif %}
+
+                    {% if complaint["district"] %}
+                    <p>
+                        <strong>District:</strong>
+                        {{ complaint["district"] }}
+                    </p>
+                    {% endif %}
+
+                    <p>
+                        <strong>Responsible Authority:</strong>
+                        Local Municipal Sanitation Department
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <span class="status">
+                            {{ complaint["status"] or "Submitted" }}
+                        </span>
+                    </p>
+
+                    <p>
+                        <strong>Submitted:</strong>
+                        {{ complaint["created_at"] or "Not available" }}
+                    </p>
+
+                    <p>
+                        <strong>Last Updated:</strong>
+                        {{ complaint["updated_at"] if complaint["updated_at"] is defined and complaint["updated_at"] else complaint["created_at"] or "Not available" }}
+                    </p>
+
+                </div>
+
+                <!-- PHOTO EVIDENCE -->
+
+                <div class="photo-section">
+
+                    {% if complaint["photo"] %}
+
+                        <img
+                            src="{{ url_for('static', filename='uploads/' ~ complaint['photo']) }}"
+                            alt="Photo evidence for complaint {{ complaint['complaint_id'] }}"
+                            loading="lazy"
+                        >
+
+                    {% else %}
+
+                        <div class="no-photo">
+                            No photo evidence was uploaded for this complaint.
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- OFFICER RESPONSE -->
+
+                <section class="officer-response">
+                    <h3>👤 Officer Response</h3>
+
+                    {% if status_text in ["resolved", "completed", "closed"] %}
+
+                        <p>
+                            This complaint has been marked as resolved.
+                        </p>
+
+                    {% elif status_text in ["in progress", "in_progress", "processing"] %}
+
+                        <p>
+                            Your complaint is being worked on by the responsible authority.
+                        </p>
+
+                    {% elif status_text in ["assigned", "accepted"] %}
+
+                        <p>
+                            Your complaint has been assigned for further action.
+                        </p>
+
+                    {% else %}
+
+                        <p>
+                            Complaint received. Waiting for authority response.
+                        </p>
+
+                    {% endif %}
+                </section>
+                  
+      
+
+                <!-- STATUS TIMELINE -->
+
+                <div class="timeline" aria-label="Complaint progress">
+
+                    <div class="timeline-step
+                        {% if current_stage == 0 %}current{% elif current_stage > 0 %}completed{% endif %}">
+
+                        <span class="marker">
+                            {% if current_stage > 0 %}✓{% else %}1{% endif %}
+                        </span>
+
+                        Submitted
+                    </div>
+
+                    <div class="timeline-step
+                        {% if current_stage == 1 %}current{% elif current_stage > 1 %}completed{% endif %}">
+
+                        <span class="marker">
+                            {% if current_stage > 1 %}✓{% else %}2{% endif %}
+                        </span>
+
+                        Assigned
+                    </div>
+
+                    <div class="timeline-step
+                        {% if current_stage == 2 %}current{% elif current_stage > 2 %}completed{% endif %}">
+
+                        <span class="marker">
+                            {% if current_stage > 2 %}✓{% else %}3{% endif %}
+                        </span>
+
+                        In Progress
+                    </div>
+
+                    <div class="timeline-step
+                        {% if current_stage == 3 %}current completed{% endif %}">
+
+                        <span class="marker">
+                            {% if current_stage == 3 %}✓{% else %}4{% endif %}
+                        </span>
+
+                        Resolved
+                    </div>
+
+                </div>
+
+            </article>
+
+        {% endfor %}
+
+{% elif request.args.get('keyword') %}
+
+    <section class="empty">
+
+        <h3>No matching complaints found</h3>
+
+        <p>
+            Check the complaint ID or search using a different
+            location, PIN code or category.
+        </p>
+
+        <a class="back-link" href="{{ url_for('report') }}">
+            Report a new issue
+        </a>
+
+    </section>
+
+{% endif %}   
+
+</main>
+
+</body>
+</html>
